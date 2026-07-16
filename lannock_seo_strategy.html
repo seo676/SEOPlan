@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lannock Strata Finance — SEO / AEO / GEO Strategy</title>
+<style>
+  :root{
+    /* DRAKE brand palette */
+    --navy-950:#231f20;   /* deep charcoal black */
+    --navy-900:#2b2627;
+    --navy-800:#332d2e;
+    --navy-700:#3e3738;
+    --navy-600:#4a4243;
+    --card:#2b2627;
+    --card-line:#443d3e;
+    --amber:#c3d82e;      /* bright chartreuse green — primary accent */
+    --amber-light:#d7e868;
+    --text-hi:#f5f6ec;
+    --text-mid:#c9cbb8;
+    --text-low:#8d8f7e;
+    --green:#c3d82e;      /* chartreuse — completed / GEO */
+    --blue:#e0e29c;       /* soft pastel yellow — up next / SEO */
+    --red:#f05238;        /* vivid red-orange — in progress / AEO / urgent */
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap');
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--navy-950);
+    color:var(--text-hi);
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    line-height:1.5;
+  }
+  a{color:var(--amber-light);text-decoration:none;}
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12px;
+    font-weight:700;
+    color:var(--amber);
+  }
+  h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.005em;font-family:'Oswald','Helvetica Neue',Arial,sans-serif;text-transform:uppercase;}
+  p{margin:0;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(35,31,32,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--card-line);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;
+    gap:20px;
+  }
+  .nav-brand{font-size:14px;font-weight:700;color:var(--text-hi);white-space:nowrap;}
+  .nav-brand span{color:var(--amber);}
+  .nav-links{
+    display:flex;gap:22px;overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{
+    font-size:13px;color:var(--text-mid);white-space:nowrap;
+    padding:6px 2px;border-bottom:2px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  .nav-links a:hover, .nav-links a.active{color:var(--text-hi);border-color:var(--amber);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:1180px;margin:0 auto;
+    padding:88px 28px 64px;
+    position:relative;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-40px;right:-120px;width:520px;height:520px;
+    background:radial-gradient(circle at center, rgba(195,216,46,.16), transparent 70%);
+    pointer-events:none;
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,56px);
+    line-height:1.05;
+    max-width:820px;
+    margin-top:14px;
+  }
+  .hero h1 em{color:var(--amber);font-style:normal;}
+  .hero .sub{
+    margin-top:20px;font-size:17px;color:var(--text-mid);max-width:640px;
+  }
+  .hero .meta{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;
+  }
+  .meta-pill{
+    display:flex;flex-direction:column;gap:2px;
+    padding:12px 18px;border:1px solid var(--card-line);border-radius:10px;background:var(--card);
+    min-width:180px;
+  }
+  .meta-pill .k{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-low);}
+  .meta-pill .v{font-size:14px;font-weight:600;color:var(--text-hi);}
+
+  section{max-width:1180px;margin:0 auto;padding:70px 28px;}
+  section.alt{background:var(--navy-900);border-top:1px solid var(--card-line);border-bottom:1px solid var(--card-line);}
+  .section-head{margin-bottom:40px;max-width:760px;}
+  .section-head h2{font-size:clamp(24px,3vw,34px);margin-top:10px;}
+  .section-head .lede{margin-top:14px;color:var(--text-mid);font-size:15.5px;}
+
+  /* ---------- KEYWORD BUCKET CARDS ---------- */
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media(max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:620px){.grid-4{grid-template-columns:1fr;}}
+
+  .bucket-card{
+    background:var(--card);border:1px solid var(--card-line);border-radius:14px;
+    padding:24px 20px;display:flex;flex-direction:column;gap:14px;
+  }
+  .bucket-card .name{font-size:14.5px;font-weight:700;color:var(--text-hi);}
+  .bucket-stats{display:flex;gap:10px;}
+  .stat{flex:1;background:var(--navy-900);border-radius:8px;padding:10px 10px;text-align:center;}
+  .stat .num{font-size:20px;font-weight:800;color:var(--amber-light);}
+  .stat .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-low);margin-top:2px;}
+  .bucket-card .kw-count{font-size:26px;font-weight:800;color:var(--text-hi);}
+  .bucket-card .kw-count small{font-size:12px;font-weight:600;color:var(--text-low);margin-left:6px;}
+  .bucket-card .examples{font-size:13px;color:var(--text-mid);font-style:italic;border-top:1px dashed var(--card-line);padding-top:12px;}
+
+  .baseline-note{
+    margin-top:26px;padding:16px 20px;border-left:3px solid var(--amber);
+    background:var(--card);border-radius:0 10px 10px 0;color:var(--text-mid);font-size:14px;
+  }
+
+  /* ---------- EXPANSION 4-COL ---------- */
+  .expansion-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media(max-width:980px){.expansion-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:620px){.expansion-grid{grid-template-columns:1fr;}}
+  .exp-col{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:22px 18px;display:flex;flex-direction:column;gap:16px;}
+  .exp-col h4{font-size:14.5px;color:var(--amber-light);}
+  .exp-block .tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-low);font-weight:700;margin-bottom:5px;}
+  .exp-block p{font-size:13px;color:var(--text-mid);}
+  .exp-cadence{margin-top:auto;font-size:12px;color:var(--green);font-weight:600;padding-top:10px;border-top:1px dashed var(--card-line);}
+
+  /* ---------- PILLARS ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:900px){.pillars{grid-template-columns:1fr;}}
+  .pillar{border:1px solid var(--card-line);background:var(--card);border-radius:16px;padding:26px 22px;}
+  .pillar .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:6px;margin-bottom:12px;}
+  .pillar.seo .tag{background:rgba(224,226,156,.18);color:var(--blue);}
+  .pillar.aeo .tag{background:rgba(240,82,56,.16);color:var(--red);}
+  .pillar.geo .tag{background:rgba(195,216,46,.18);color:var(--green);}
+  .pillar h3{font-size:18px;margin-bottom:14px;}
+  .pillar ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .pillar li{font-size:13.5px;color:var(--text-mid);padding-left:16px;position:relative;}
+  .pillar li::before{content:"—";position:absolute;left:0;color:var(--text-low);}
+
+  /* ---------- PROGRESS ---------- */
+  .progress-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media(max-width:900px){.progress-grid{grid-template-columns:1fr;}}
+  .prog-col{border-radius:16px;padding:24px 20px;border:1px solid var(--card-line);background:var(--card);}
+  .prog-col .status{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .prog-col.done .dot{background:var(--green);} .prog-col.done .status{color:var(--green);}
+  .prog-col.wip .dot{background:var(--red);} .prog-col.wip .status{color:var(--red);}
+  .prog-col.next .dot{background:var(--blue);} .prog-col.next .status{color:var(--blue);}
+  .prog-item{margin-bottom:16px;}
+  .prog-item .t{font-size:14.5px;font-weight:700;color:var(--text-hi);}
+  .prog-item .d{font-size:13px;color:var(--text-mid);margin-top:4px;}
+
+  /* ---------- TIMELINE ---------- */
+  .phase-label{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--navy-950);background:var(--amber);
+    padding:6px 14px;border-radius:20px;margin:44px 0 22px;
+  }
+  .phase-label:first-of-type{margin-top:0;}
+  .week-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media(max-width:900px){.week-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:620px){.week-grid{grid-template-columns:1fr;}}
+  .week-card{
+    background:var(--card);border:1px solid var(--card-line);border-radius:14px;
+    padding:18px 18px 20px;cursor:pointer;transition:border-color .15s, transform .15s;
+  }
+  .week-card:hover{border-color:var(--amber);transform:translateY(-2px);}
+  .week-card .wk{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--amber-light);text-transform:uppercase;}
+  .week-card .dates{font-size:11.5px;color:var(--text-low);margin-top:2px;}
+  .week-card .title{font-size:15px;font-weight:700;margin-top:10px;color:var(--text-hi);}
+  .week-card .expand-hint{font-size:11.5px;color:var(--text-low);margin-top:12px;}
+
+  .timeline-summary{
+    margin-top:30px;padding:18px 22px;border-radius:12px;background:var(--navy-800);
+    border:1px solid var(--card-line);color:var(--text-mid);font-size:14px;
+  }
+
+  /* modal for week detail */
+  .overlay{
+    position:fixed;inset:0;background:rgba(15,13,13,.78);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:24px;
+  }
+  .overlay.open{display:flex;}
+  .modal{
+    background:var(--navy-900);border:1px solid var(--card-line);border-radius:18px;
+    max-width:640px;width:100%;max-height:82vh;overflow-y:auto;padding:32px;position:relative;
+  }
+  .modal-close{
+    position:absolute;top:18px;right:18px;width:32px;height:32px;border-radius:50%;
+    background:var(--card);border:1px solid var(--card-line);color:var(--text-mid);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;
+  }
+  .modal-close:hover{color:var(--text-hi);border-color:var(--amber);}
+  .modal .phase-tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-light);}
+  .modal h3{font-size:22px;margin-top:8px;}
+  .modal .dates{color:var(--text-low);font-size:13px;margin-top:6px;}
+  .modal-items{margin-top:22px;display:flex;flex-direction:column;gap:16px;}
+  .modal-item{display:flex;gap:14px;}
+  .modal-item .num{
+    flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber);color:var(--navy-950);
+    font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .modal-item .body .t{font-weight:700;font-size:14.5px;color:var(--text-hi);}
+  .modal-item .body .n{font-size:13px;color:var(--text-mid);margin-top:2px;}
+  .modal-item .body .stat-line{font-size:12px;color:var(--amber-light);font-weight:700;margin-top:4px;}
+
+  /* ---------- BEYOND / CADENCE ---------- */
+  .cadence-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media(max-width:900px){.cadence-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.cadence-grid{grid-template-columns:1fr;}}
+  .cad-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:22px 18px;}
+  .cad-card .freq{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);}
+  .cad-card p{font-size:13.5px;color:var(--text-mid);margin-top:10px;}
+
+  /* ---------- NEXT STEPS ---------- */
+  .steps{display:flex;flex-direction:column;gap:0;border:1px solid var(--card-line);border-radius:16px;overflow:hidden;background:var(--card);}
+  .step-row{display:flex;gap:20px;padding:22px 24px;border-bottom:1px solid var(--card-line);align-items:flex-start;}
+  .step-row:last-child{border-bottom:none;}
+  .step-row .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--navy-950);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .step-row .txt{font-size:15px;color:var(--text-hi);padding-top:5px;}
+
+  footer{
+    max-width:1180px;margin:0 auto;padding:40px 28px 60px;
+    color:var(--text-low);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    border-top:1px solid var(--card-line);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">LANNOCK <span>STRATA FINANCE</span></div>
+    <div class="nav-links">
+      <a href="#keywords">Keywords</a>
+      <a href="#expansion">Expansion</a>
+      <a href="#strategy">Strategy</a>
+      <a href="#progress">Progress</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#beyond">Beyond Wk 12</a>
+      <a href="#next">Next Steps</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">SEO / AEO / GEO Strategy</div>
+  <h1>Lannock Strata Finance — search, answers, and <em>AI-generative</em> visibility, built on one plan.</h1>
+  <p class="sub">A 12-week foundation-and-expansion program for lannockstratafinance.com, followed by an ongoing monthly and quarterly cadence.</p>
+  <div class="meta">
+    <div class="meta-pill"><span class="k">Program window</span><span class="v">Jul 20 – Oct 11, 2026</span></div>
+    <div class="meta-pill"><span class="k">Then</span><span class="v">Ongoing monthly / quarterly cadence</span></div>
+    <div class="meta-pill"><span class="k">Site</span><span class="v">lannockstratafinance.com</span></div>
+    <div class="meta-pill"><span class="k">Structure</span><span class="v">2 phases · 12 weeks · 4 keyword buckets</span></div>
+  </div>
+</header>
+
+<!-- KEYWORDS -->
+<section id="keywords">
+  <div class="section-head">
+    <div class="eyebrow">Keyword Strategy</div>
+    <h2>Current keyword segmentation</h2>
+    <p class="lede">The tracked keyword set today, split into four buckets that the rest of the plan is built around.</p>
+  </div>
+  <div class="grid-4">
+    <div class="bucket-card">
+      <div class="name">Own Brand</div>
+      <div class="kw-count">1 <small>keyword</small></div>
+      <div class="bucket-stats">
+        <div class="stat"><div class="num">250</div><div class="lbl">Volume</div></div>
+        <div class="stat"><div class="num">93</div><div class="lbl">Traffic</div></div>
+      </div>
+      <div class="examples">"lannock strata finance"</div>
+    </div>
+    <div class="bucket-card">
+      <div class="name">Competitor Brand Capture</div>
+      <div class="kw-count">1 <small>keyword</small></div>
+      <div class="bucket-stats">
+        <div class="stat"><div class="num">20</div><div class="lbl">Volume</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">Traffic</div></div>
+      </div>
+      <div class="examples">"smart little loans"</div>
+    </div>
+    <div class="bucket-card">
+      <div class="name">Topical / Informational</div>
+      <div class="kw-count">2 <small>keywords</small></div>
+      <div class="bucket-stats">
+        <div class="stat"><div class="num">140</div><div class="lbl">Volume</div></div>
+        <div class="stat"><div class="num">25</div><div class="lbl">Traffic</div></div>
+      </div>
+      <div class="examples">"strata loans interest rates", "seismic strengthening"</div>
+    </div>
+    <div class="bucket-card">
+      <div class="name">Commercial / Transactional</div>
+      <div class="kw-count">12 <small>keywords</small></div>
+      <div class="bucket-stats">
+        <div class="stat"><div class="num">670</div><div class="lbl">Volume</div></div>
+        <div class="stat"><div class="num">86</div><div class="lbl">Traffic</div></div>
+      </div>
+      <div class="examples">"strata loan interest rates", "strata loans", "strata loan", …</div>
+    </div>
+  </div>
+  <div class="baseline-note">This is the current baseline. Phase 2 (Weeks 7–12) introduces a documented methodology to expand every bucket with newly identified keywords — see the Keyword Expansion Strategy below.</div>
+</section>
+
+<!-- EXPANSION -->
+<section id="expansion" class="alt">
+  <div class="section-head">
+    <div class="eyebrow">Keyword Expansion Strategy</div>
+    <h2>How new keywords enter each bucket</h2>
+    <p class="lede">A repeatable process for each bucket — not a fixed keyword list. Specific candidates are identified and validated during Phase 2 execution (Week 7).</p>
+  </div>
+  <div class="expansion-grid">
+    <div class="exp-col">
+      <h4>Own Brand</h4>
+      <div class="exp-block"><div class="tag">Discovery</div><p>Monitor Search Console and Ahrefs for branded query variants: misspellings, brand + service modifiers, brand + review/complaint terms; track share-of-voice against branded competitor terms.</p></div>
+      <div class="exp-block"><div class="tag">Prioritize by</div><p>Any branded variant with real impressions but a weak position; defensive priority over volume.</p></div>
+      <div class="exp-block"><div class="tag">Action</div><p>Ensure Organization schema, consistent NAP, and dedicated About/FAQ/Reviews content to own SERP real estate (sitelinks, knowledge panel).</p></div>
+      <div class="exp-cadence">Cadence: Monthly brand-query audit</div>
+    </div>
+    <div class="exp-col">
+      <h4>Competitor Brand Capture</h4>
+      <div class="exp-block"><div class="tag">Discovery</div><p>Track competitor brand names plus comparison modifiers (alternative, vs, review); monitor for further accidental rankings on competitor terms like the "smart little loans" case already found.</p></div>
+      <div class="exp-block"><div class="tag">Prioritize by</div><p>Only pursue where a genuine, honest product comparison exists — avoid trademark-infringing content.</p></div>
+      <div class="exp-block"><div class="tag">Action</div><p>Build dedicated, factual comparison content rather than leaving capture to unrelated pages.</p></div>
+      <div class="exp-cadence">Cadence: Quarterly competitive review</div>
+    </div>
+    <div class="exp-col">
+      <h4>Topical / Informational</h4>
+      <div class="exp-block"><div class="tag">Discovery</div><p>Mine "People Also Ask" and related-search data, run competitor content-gap analysis, track strata/body-corporate regulation and legislation changes, and monitor owner community forums for recurring questions.</p></div>
+      <div class="exp-block"><div class="tag">Prioritize by</div><p>Search volume, low keyword difficulty, and relevance to an existing loan-purpose category — topics that convert well into FAQ/AEO-ready content.</p></div>
+      <div class="exp-block"><div class="tag">Action</div><p>Publish direct-answer educational content with clear headers and concise definitions; internally link back to the relevant commercial page.</p></div>
+      <div class="exp-cadence">Cadence: Ongoing content calendar — new articles monthly</div>
+    </div>
+    <div class="exp-col">
+      <h4>Commercial / Transactional</h4>
+      <div class="exp-block"><div class="tag">Discovery</div><p>Expand systematically around the existing loan-purpose taxonomy (the pattern already used for seismic strengthening and levy support loan); layer in intent modifiers (rates, calculator, eligibility, compare, cost, apply); run competitor commercial-keyword gap analysis.</p></div>
+      <div class="exp-block"><div class="tag">Prioritize by</div><p>Business value (loan products with the highest demand/margin) and keywords already ranking via the homepage that clearly need a dedicated page.</p></div>
+      <div class="exp-block"><div class="tag">Action</div><p>Build a dedicated landing page per cluster with LoanOrCredit/FinancialProduct schema, a clear CTA, and trust signals.</p></div>
+      <div class="exp-cadence">Cadence: Quarterly landing-page sprint tied to product roadmap</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="section-head">
+    <div class="eyebrow">Strategy</div>
+    <h2>SEO + AEO + GEO — three pillars, one plan</h2>
+    <p class="lede">Traditional search, direct-answer optimization, and generative-engine visibility, executed together rather than as separate workstreams.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar seo">
+      <span class="tag">SEO</span>
+      <h3>Traditional Search</h3>
+      <ul>
+        <li>Fix technical errors, titles, meta, alt text</li>
+        <li>Build dedicated landing pages for commercial keywords</li>
+        <li>Strengthen internal linking and site structure</li>
+      </ul>
+    </div>
+    <div class="pillar aeo">
+      <span class="tag">AEO</span>
+      <h3>Answer Engine Optimization</h3>
+      <ul>
+        <li>Direct-answer content blocks for featured snippets</li>
+        <li>FAQPage and HowTo schema on key pages</li>
+        <li>Clear, structured definitions Google can lift directly</li>
+      </ul>
+    </div>
+    <div class="pillar geo">
+      <span class="tag">GEO</span>
+      <h3>Generative Engine Optimization</h3>
+      <ul>
+        <li>Structured data for AI Overviews & LLM citations</li>
+        <li>E-E-A-T signals: author bios, citations, case studies</li>
+        <li>Monitor AI Overview citations for "seismic strengthening" & "strata loan calculator"</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" class="alt">
+  <div class="section-head">
+    <div class="eyebrow">Progress Update</div>
+    <h2>Where we are right now</h2>
+  </div>
+  <div class="progress-grid">
+    <div class="prog-col done">
+      <div class="status"><span class="dot"></span>Completed</div>
+      <div class="prog-item"><div class="t">Benchmarked updated visibility & performance</div><div class="d">Established a clear before/after baseline using Google Search Console and Ahrefs to track improvement against.</div></div>
+      <div class="prog-item"><div class="t">Set up Ahrefs rank tracking for the selected target keywords</div><div class="d">Target keywords are now being tracked automatically so ranking movements can be monitored over time.</div></div>
+    </div>
+    <div class="prog-col wip">
+      <div class="status"><span class="dot"></span>In Progress</div>
+      <div class="prog-item"><div class="t">Keyword & internal linking optimisation</div><div class="d">Recommended keyword placements and internal linking changes, once confirmed by the development team.</div></div>
+      <div class="prog-item"><div class="t">Submit updated pages to Google Search Console for re-indexing</div><div class="d">Once the keyword and linking updates are approved and published, we'll resubmit the affected pages for re-indexing.</div></div>
+    </div>
+    <div class="prog-col next">
+      <div class="status"><span class="dot"></span>Up Next</div>
+      <div class="prog-item"><div class="t">Re-audit the site to confirm earlier fixes are live</div><div class="d">Once confirmed by the development team, we'll re-check the site to make sure the earlier technical fixes are working as expected.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-head">
+    <div class="eyebrow">Timeline</div>
+    <h2>12-week plan in 2 phases</h2>
+    <p class="lede">11 tracked site issues plus a full 2-phase keyword & AEO/GEO strategy, executed over 12 back-to-back weeks, then an ongoing monthly/quarterly cadence. Click any week for the detail.</p>
+  </div>
+
+  <span class="phase-label">Phase 1 — Foundation</span>
+  <div class="week-grid" id="phase1-grid"></div>
+
+  <span class="phase-label">Phase 2 — Expansion</span>
+  <div class="week-grid" id="phase2-grid"></div>
+
+  <div class="timeline-summary">July 20, 2026 – October 11, 2026, then an ongoing monthly/quarterly cadence beyond Week 12.</div>
+</section>
+
+<!-- BEYOND -->
+<section id="beyond" class="alt">
+  <div class="section-head">
+    <div class="eyebrow">Beyond Week 12</div>
+    <h2>Ongoing optimization cadence</h2>
+    <p class="lede">The 12-week program builds the foundation and the first full expansion cycle. From Month 4 onward, the work continues on a standing rhythm rather than a fixed weekly schedule.</p>
+  </div>
+  <div class="cadence-grid">
+    <div class="cad-card"><div class="freq">Monthly</div><p>Publish 1 new topical/informational article; refresh underperforming pages.</p></div>
+    <div class="cad-card"><div class="freq">Monthly</div><p>Monitor keyword position and AI Overview (including via Scrunch) / generative engine citation changes.</p></div>
+    <div class="cad-card"><div class="freq">Quarterly</div><p>Full technical re-audit, backlink/E-E-A-T review, and keyword re-segmentation.</p></div>
+    <div class="cad-card"><div class="freq">Ongoing</div><p>Competitor gap analysis to keep feeding new keyword candidates into all 4 buckets.</p></div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section id="next">
+  <div class="section-head">
+    <div class="eyebrow">Next Steps</div>
+    <h2>What happens next</h2>
+  </div>
+  <div class="steps">
+    <div class="step-row"><div class="num">1</div><div class="txt">Pull the full "Export all issues" report to complete visibility on the remaining warnings and notices.</div></div>
+    <div class="step-row"><div class="num">2</div><div class="txt">Prioritize the AU/NZ geo-fix for "body corporate loans" — the clearest ranking regression in the data.</div></div>
+    <div class="step-row"><div class="num">3</div><div class="txt">Confirm the Phase 2 keyword expansion methodology before Week 7 begins.</div></div>
+    <div class="step-row"><div class="num">4</div><div class="txt">Review the accompanying Excel tracker for the full issue-by-issue, keyword, and expansion-strategy detail.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div>Lannock Strata Finance — SEO / AEO / GEO Strategy</div>
+  <div>lannockstratafinance.com</div>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const weeks = [
+  {phase:"Phase 1 — Foundation", wk:"Week 1", dates:"Jul 20 – Jul 26", title:"Baseline Audit, Full Export & Keyword Segmentation",
+    items:[
+      {t:"Full issues export", n:"Pull the full 'Export all issues' report from Ahrefs to itemize the remaining warnings and notices beyond this overview."},
+      {t:"Keyword segmentation", n:"Segment all tracked keywords into Own Brand, Competitor Brand, Topical/Informational, and Commercial/Transactional."},
+      {t:"Prioritized fix list", n:"Finalize the prioritized 12-week fix list, ranking technical errors first, then on-page, then keyword/content, then AEO/GEO."}
+    ]},
+  {phase:"Phase 1 — Foundation", wk:"Week 2", dates:"Jul 27 – Aug 2", title:"Critical Errors — Broken Pages, Orphans & Outgoing Links",
+    items:[
+      {t:"Orphan pages", n:"Add internal links from navigation, related-content blocks, or the relevant loan-purpose hub page.", s:"13 pages"},
+      {t:"No outgoing links", n:"Add relevant internal links to related loan products, guides, or the contact/enquiry page.", s:"6 pages"},
+      {t:"Links to broken pages", n:"Update the source pages' links once the broken targets are fixed or redirected.", s:"3 pages"},
+      {t:"404 pages", n:"301 redirect each to the closest live equivalent page.", s:"2 pages"},
+      {t:"4XX pages", n:"Classify by status code and redirect or restore as appropriate.", s:"2 pages"},
+      {t:"3XX page receiving organic traffic", n:"Update the ranking link/sitemap entry to point directly at the final destination URL instead of the redirect.", s:"1 page"}
+    ]},
+  {phase:"Phase 1 — Foundation", wk:"Week 3", dates:"Aug 3 – Aug 9", title:"On-Page Foundations — Titles, Meta, Alt Text & OG Tags",
+    items:[
+      {t:"Title tag missing or empty", n:"Write a unique, keyword-relevant title (~50–60 characters) for every affected page — prioritize commercial and loan-purpose pages first.", s:"34 pages"},
+      {t:"Missing alt text", n:"Bulk-populate descriptive alt text via the CMS media library; prioritize homepage and loan-product imagery first.", s:"168 pages"},
+      {t:"Meta description too long", n:"Rewrite meta descriptions to ~120–155 characters, kept unique per page.", s:"96 pages"},
+      {t:"Open Graph tags incomplete", n:"Add missing og:title / og:description / og:image tags per template to improve social/LLM preview rendering.", s:"184 pages"}
+    ]},
+  {phase:"Phase 1 — Foundation", wk:"Week 4", dates:"Aug 10 – Aug 16", title:"Commercial Landing Pages & Geo-Targeting Fix",
+    items:[
+      {t:"Urgent: AU/NZ geo-mismatch for 'body corporate loans'", n:"Build or serve a dedicated Australian page — this term fell #1→#7 and lost its AI Overview citation while being served NZ content."},
+      {t:"'Strata loan calculator' tool page", n:"Already cited in a Google AI Overview via the homepage — a genuine calculator page can fully own this feature."},
+      {t:"Dedicated landing pages for core commercial terms", n:"'strata loans', 'strata loan', 'strata finance', 'strata loan interest rates' — currently all homepage-routed; each needs its own page with clear CTAs."},
+      {t:"Review the 'smart little loans' competitor ranking", n:"Ranking #2 for a competitor's name via an unrelated page — confirm intent and consider a dedicated comparison page."}
+    ]},
+  {phase:"Phase 1 — Foundation", wk:"Week 5", dates:"Aug 17 – Aug 23", title:"AEO / GEO Enhancement — Schema, Answers & E-E-A-T",
+    items:[
+      {t:"Structured data rollout", n:"Organization schema sitewide; FAQPage schema on loan-purpose pages; LoanOrCredit/FinancialProduct schema on commercial landing pages."},
+      {t:"Direct-answer content blocks", n:"Add concise, definitional answers near the top of key pages (e.g. 'What is a strata loan?') to target featured snippets and AI Overviews."},
+      {t:"E-E-A-T signals for a finance (YMYL) site", n:"Author bios, credentials, client case studies, and citations — trust signals matter more for finance content in both traditional and AI search."},
+      {t:"Expand the 'seismic strengthening' win", n:"Already #1 with an AI Overview citation — replicate this content depth and structure across other loan-purpose pages."}
+    ]},
+  {phase:"Phase 1 — Foundation", wk:"Week 6", dates:"Aug 24 – Aug 30", title:"Phase 1 Testing, Reindexing & Reporting",
+    items:[
+      {t:"Re-run the Ahrefs Site Audit crawl", n:"Measure how many of the 11 tracked issue types are resolved."},
+      {t:"Re-check keyword positions and AI Overview citations", n:"For the 16 tracked keywords, especially 'body corporate loans' and 'strata loan calculator'."},
+      {t:"Submit updated priority pages for reindexing", n:"Confirm the AU geo-fix is resolving correctly."},
+      {t:"Deliver a Phase 1 before/after report", n:"Confirm the Phase 2 plan before expansion begins."}
+    ]},
+  {phase:"Phase 2 — Expansion", wk:"Week 7", dates:"Aug 31 – Sep 6", title:"Keyword Strategy Revamp — Expansion Methodology",
+    items:[
+      {t:"Re-audit branded query variants and share-of-voice", n:"Establish the monitoring baseline for the Own Brand bucket before expansion begins."},
+      {t:"Run content-gap analysis against competitors", n:"Surface Topical/Informational candidates using PAA mining, forum questions, and regulation tracking."},
+      {t:"Map commercial expansion against the loan-purpose taxonomy", n:"Identify which loan products/purposes still lack a dedicated, intent-matched page."},
+      {t:"Rebuild the keyword tracking sheet across all 4 buckets", n:"Reflect newly prioritized candidates for Own Brand, Competitor Brand Capture, Topical/Informational, and Commercial/Transactional."}
+    ]},
+  {phase:"Phase 2 — Expansion", wk:"Week 8", dates:"Sep 7 – Sep 13", title:"Topical & Informational Content Build-Out",
+    items:[
+      {t:"Publish direct-answer educational content", n:"Address high-value 'People Also Ask' and community-sourced questions identified in Week 7."},
+      {t:"Structure new articles with AEO-ready formatting", n:"Clear headers, concise definitions, and FAQ schema so answers can be lifted directly by search and AI engines."},
+      {t:"Internally link new educational content to commercial pages", n:"Connect the awareness layer to the conversion layer."},
+      {t:"Refresh existing topical pages with expanded depth", n:"Build on proven performers like the seismic strengthening page."}
+    ]},
+  {phase:"Phase 2 — Expansion", wk:"Week 9", dates:"Sep 14 – Sep 20", title:"Commercial Landing Page Expansion",
+    items:[
+      {t:"Build dedicated pages for additional loan-purpose clusters", n:"Follow the same template validated by the body corporate loans and strata loan calculator fixes."},
+      {t:"Add LoanOrCredit/FinancialProduct schema to each new page", n:"Carry structured data forward consistently as the page footprint grows."},
+      {t:"Add clear conversion CTAs to every new commercial page", n:"Each page should have an obvious next step for a ready-to-enquire visitor."},
+      {t:"Strengthen internal linking to the content hub", n:"Keep the site's link equity flowing to the highest-value pages."}
+    ]},
+  {phase:"Phase 2 — Expansion", wk:"Week 10", dates:"Sep 21 – Sep 27", title:"Authority & E-E-A-T Building",
+    items:[
+      {t:"Secure relevant finance/property-industry backlinks", n:"Build topical authority signals that both traditional SEO and AI systems weigh heavily."},
+      {t:"Add author bios and credentials sitewide", n:"Strengthen E-E-A-T for a YMYL (finance) site — critical for both rankings and AI trust signals."},
+      {t:"Collect and structure client testimonials with Review schema", n:"Turn existing client relationships into visible trust signals."},
+      {t:"Publish or expand case studies", n:"Demonstrate real-world outcomes for key loan products."}
+    ]},
+  {phase:"Phase 2 — Expansion", wk:"Week 11", dates:"Sep 28 – Oct 4", title:"Sitewide GEO / Schema Rollout & AI Crawler Accessibility",
+    items:[
+      {t:"Extend structured data across all new Phase 2 content", n:"FAQPage, HowTo, Organization, and Review schema applied consistently."},
+      {t:"Audit AI crawler accessibility", n:"Confirm robots.txt and emerging llms.txt conventions don't block legitimate AI crawlers from indexing key content."},
+      {t:"Monitor AI Overview / generative engine citations", n:"Track citation changes across the original and newly expanded keyword set."},
+      {t:"Spot-check rendering in social and LLM preview contexts", n:"Confirm Open Graph and structured data changes are displaying correctly."}
+    ]},
+  {phase:"Phase 2 — Expansion", wk:"Week 12", dates:"Oct 5 – Oct 11", title:"Full Re-Crawl, Keyword Re-Segmentation & Quarterly Report",
+    items:[
+      {t:"Re-run the full technical audit", n:"Confirm the Phase 1 fixes (61 errors, 448+ warnings) have held."},
+      {t:"Re-check rankings and AI citations across the full keyword set", n:"Include both the original 16 keywords and newly expanded candidates."},
+      {t:"Re-segment keywords using 12 weeks of real performance data", n:"Refresh the Branded / Competitor / Topical / Commercial buckets based on what actually moved."},
+      {t:"Deliver the quarterly report and recommend the next cadence", n:"Set the monthly/quarterly rhythm for ongoing optimization beyond Week 12."}
+    ]}
+];
+
+function renderWeeks(){
+  const p1 = document.getElementById('phase1-grid');
+  const p2 = document.getElementById('phase2-grid');
+  weeks.forEach((w, idx) => {
+    const card = document.createElement('div');
+    card.className = 'week-card';
+    card.innerHTML = `<div class="wk">${w.wk}</div><div class="dates">${w.dates}</div><div class="title">${w.title}</div><div class="expand-hint">View detail →</div>`;
+    card.addEventListener('click', () => openModal(idx));
+    if(w.phase.startsWith('Phase 1')) p1.appendChild(card);
+    else p2.appendChild(card);
+  });
+}
+
+function openModal(idx){
+  const w = weeks[idx];
+  const modal = document.getElementById('modal-content');
+  let itemsHtml = w.items.map((it, i) => `
+    <div class="modal-item">
+      <div class="num">${i+1}</div>
+      <div class="body">
+        <div class="t">${it.t}${it.s ? ` <span style="color:var(--text-low);font-weight:600;">— ${it.s}</span>` : ''}</div>
+        <div class="n">${it.n}</div>
+      </div>
+    </div>`).join('');
+  modal.innerHTML = `
+    <div class="modal-close" id="modal-close">&times;</div>
+    <div class="phase-tag">${w.phase}</div>
+    <h3>${w.wk}: ${w.title}</h3>
+    <div class="dates">${w.dates}</div>
+    <div class="modal-items">${itemsHtml}</div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click', (e) => { if(e.target.id === 'overlay') closeModal(); });
+
+renderWeeks();
+
+// nav active state on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#'+current));
+});
+</script>
+
+</body>
+</html>
